@@ -109,7 +109,6 @@ services:
       - "3001"
     ports:
       - "3001:3001"
-    depends_on: [ ]
     volumes:
       - "grafana-0:/var/lib/grafana"
       - "./grafana.ini:/etc/grafana/grafana.ini"
@@ -142,7 +141,6 @@ services:
     ports:
       - "9301:9301"
       - "9400:9400"
-    depends_on: [ ]
     volumes:
       - "minio-0:/data"
     entrypoint: "
@@ -186,7 +184,6 @@ services:
       - "9500"
     ports:
       - "9500:9500"
-    depends_on: [ ]
     volumes:
       - "prometheus-0:/prometheus"
       - "./prometheus.yaml:/etc/prometheus/prometheus.yml"
@@ -229,7 +226,6 @@ services:
       - "9092:9092"
       - "9644:9644"
       - "8081:8081"
-    depends_on: [ ]
     volumes:
       - "message_queue:/var/lib/redpanda/data"
     environment: {}

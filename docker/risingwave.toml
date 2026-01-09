@@ -1,2 +1,43 @@
-# RisingWave config file to be mounted into the Docker containers.
-# See src/config/example.toml for example
+[storage.object_store]
+# 4294967296
+upload_part_size = 4294967296
+streaming_upload_attempt_timeout_ms = 60000
+upload_attempt_timeout_ms = 60000
+opendal_upload_concurrency = 8
+
+[storage.object_store.retry]
+req_backoff_interval_ms = 1000
+req_backoff_max_delay_ms = 10000
+req_backoff_factor = 2
+upload_attempt_timeout_ms = 60000
+upload_retry_attempts = 3
+streaming_upload_attempt_timeout_ms = 60000
+streaming_upload_retry_attempts = 3
+read_attempt_timeout_ms = 8000
+read_retry_attempts = 3
+streaming_read_attempt_timeout_ms = 60000
+streaming_read_retry_attempts = 3
+metadata_attempt_timeout_ms = 60000
+metadata_retry_attempts = 3
+delete_attempt_timeout_ms = 60000
+delete_retry_attempts = 3
+delete_objects_attempt_timeout_ms = 60000
+delete_objects_retry_attempts = 3
+list_attempt_timeout_ms = 600000
+list_retry_attempts = 3
+
+[storage.object_store.s3]
+keepalive_ms = 600000
+recv_buffer_size = 2097152
+nodelay = true
+retry_unknown_service_error = false
+identity_resolution_timeout_s = 60
+
+
+[meta.developer.stream_client_config]
+connect_timeout_secs = 60
+
+[storage.object_store.s3.developer]
+retry_unknown_service_error = false
+retryable_service_error_codes = ["SlowDown", "TooManyRequests"]
+use_opendal = false
